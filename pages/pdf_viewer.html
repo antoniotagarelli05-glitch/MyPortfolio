@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>Documento PDF — Antonio Tagarelli</title>
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    body { display: flex; flex-direction: column; height: 100dvh; margin: 0; background: #0f172a; color: #f8fafc; font: 15px/1.5 system-ui, sans-serif; }
+    header { flex: 0 0 auto; padding: 8px 16px; border-bottom: 1px solid #334155; }
+    a { color: #7dd3fc; text-underline-offset: 4px; }
+    a:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+    iframe { width: 100%; flex: 1 1 auto; min-height: 0; border: 0; background: #1e293b; }
+    #notice { padding: 32px; }
+    #notice p { color: #cbd5e1; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header><a href="../index.html#certifications">← Certificazioni e attestati</a></header>
+  <iframe id="viewer" title="Visualizzazione del documento PDF" referrerpolicy="no-referrer" hidden></iframe>
+  <div id="notice" role="status">
+    <h1>Documento non disponibile</h1>
+    <p>Seleziona un documento dalla sezione Certificazioni e attestati oppure usa un browser che supporta la visualizzazione PDF.</p>
+  </div>
+  <script>
+    const file = new URLSearchParams(location.search).get('file');
+    if (file) {
+      try {
+        const url = new URL(file, location.href), base = new URL('./', location.href);
+        const allowed = ['attestati/', 'certificati/'].some(folder => url.pathname.startsWith(base.pathname + folder));
+        if (url.origin === location.origin && allowed && url.pathname.toLowerCase().endsWith('.pdf') && !url.search) {
+          const viewer = document.getElementById('viewer');
+          viewer.src = `${url.href}#toolbar=0&navpanes=0&scrollbar=0`;
+          viewer.hidden = false;
+          document.getElementById('notice').hidden = true;
+        }
+      } catch {
+        // Keep the accessible notice visible for malformed URLs.
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="description" content="Portfolio di Antonio Tagarelli: perito delle telecomunicazioni e tecnico superiore in formazione. Informatica, elettronica, automazione, reti Cisco e IoT." />
+  <title>Antonio Tagarelli — Profilo tecnico meccatronico</title>
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0F172A;
+      --bg-card: #1E293B;
+      --bg-light: #F1F5F9;
+      --accent: #2563EB;
+      --hover: #38BDF8;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-dark: #1E293B;
+      --border: rgba(255,255,255,0.08);
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(0,0,0,0.28);
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+      --max-w: 1120px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    ::selection { background: rgba(37,99,235,0.85); color: #fff; }
+    :focus-visible { outline: 2px solid var(--hover); outline-offset: 3px; }
+    .skip-link {
+      position: absolute; left: 16px; top: -48px; z-index: 2000;
+      background: var(--hover); color: var(--bg); font-weight: 700;
+      padding: 10px 14px; border-radius: 8px; text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    .section { padding: 104px 0; }
+    .section-light { background: var(--bg-light); color: var(--text-dark); }
+    .section-light .section-label { color: var(--accent); }
+    .section-light .section-title { color: var(--text-dark); }
+    .section-light .section-sub, .section-light .section-note { color: #475569; }
+    .section-label {
+      display: inline-block;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--hover);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .section-sub, .section-note { font-size: 1rem; color: var(--text-muted); max-width: 62ch; }
+    .section-note { margin-top: 14px; font-size: 0.92rem; }
+    .section-header { margin-bottom: 52px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease);
+    }
+    a.card { display: flex; text-decoration: none; color: inherit; }
+    .card:hover { transform: translateY(-2px); border-color: rgba(56,189,248,0.38); }
+    .section-light .card { background: #fff; border: 1px solid #E2E8F0; color: var(--text-dark); box-shadow: 0 8px 24px rgba(15,23,42,0.05); }
+    .section-light .card:hover { border-color: rgba(37,99,235,0.35); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+      background: rgba(37,99,235,0.15); color: var(--hover); border: 1px solid rgba(56,189,248,0.25);
+    }
+    .section-light .pill { color: var(--accent); background: rgba(37,99,235,0.08); border-color: rgba(37,99,235,0.18); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+    .reveal.visible { opacity: 1; transform: none; }
+    #navbar {
+      position: fixed; inset: 0 0 auto 0; z-index: 1000;
+      background: rgba(15,23,42,0.78);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; padding: 0 24px; max-width: var(--max-w); margin: 0 auto;
+    }
+    .nav-logo { font-size: 1.05rem; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: -0.03em; }
+    .nav-logo span { color: var(--hover); }
+    .nav-links { display: flex; gap: 2px; list-style: none; }
+    .nav-links a {
+      display: block; padding: 8px 10px; font-size: 0.84rem; font-weight: 500;
+      color: var(--text-muted); text-decoration: none; border-radius: 8px;
+      transition: color .18s var(--ease), background .18s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.is-active { color: var(--text); background: rgba(255,255,255,0.05); }
+    .nav-burger {
+      display: none; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+      min-width: 44px; min-height: 44px; cursor: pointer; background: none; border: 0; border-radius: 10px;
+    }
+    .nav-burger span { display: block; width: 20px; height: 1.5px; background: var(--text); border-radius: 2px; transition: transform .2s var(--ease), opacity .2s var(--ease); }
+    .nav-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .nav-mobile {
+      display: none; position: fixed; inset: 68px 0 0 0; background: rgba(15,23,42,0.98);
+      z-index: 999; padding: 12px 24px 32px; flex-direction: column;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-size: 1.05rem; font-weight: 600; color: var(--text); text-decoration: none;
+      min-height: 48px; display: flex; align-items: center; border-bottom: 1px solid var(--border);
+    }
+    #hero { min-height: 100svh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 108px 0 72px; }
+    #hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 40%, rgba(37,99,235,0.16), transparent 42%),
+        radial-gradient(circle at 86% 12%, rgba(56,189,248,0.08), transparent 36%);
+    }
+    #hero::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(to bottom, #000 40%, transparent 95%);
+    }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.2fr) 300px; align-items: center; gap: 64px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hover); margin-bottom: 18px;
+    }
+    .hero-eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--hover); }
+    .hero-name { font-size: clamp(3rem, 7vw, 5.4rem); font-weight: 800; line-height: 0.94; letter-spacing: -0.045em; margin-bottom: 16px; }
+    .hero-name .surname { color: var(--accent); }
+    .hero-role { font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 560; color: #E2E8F0; margin-bottom: 14px; }
+    .hero-bio { font-size: 1.02rem; color: var(--text-muted); max-width: 52ch; line-height: 1.7; margin-bottom: 28px; }
+    .hero-domains { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-bottom: 32px; }
+    .hero-domains li {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem; letter-spacing: 0.04em; color: #CBD5E1;
+      border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; background: rgba(15,23,42,0.35);
+    }
+    .hero-domains strong { color: var(--hover); font-weight: 500; margin-right: 6px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary, .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 12px 20px; font-size: 0.9rem; font-weight: 650;
+      border-radius: 12px; text-decoration: none; cursor: pointer;
+      transition: background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease), transform .18s var(--ease);
+    }
+    .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+    .btn-primary:hover { background: #1D4ED8; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.16); }
+    .btn-outline:hover { border-color: var(--hover); color: var(--hover); }
+    .btn-primary:active, .btn-outline:active { scale: 0.96; }
+    .hero-photo {
+      width: 280px; height: 280px; border-radius: 50%; overflow: hidden; position: absolute;
+      top: 50%; right: 0; transform: translateY(-50%);
+      background: transparent; border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    }
+    .hero-photo img { width: auto; height: 134%; max-width: none; object-fit: contain; object-position: 50% 36%; display: block; margin: 0 auto; }
+    .hero-stats { display: flex; gap: 28px; margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--border); }
+    .hero-stat-value { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .hero-stat-label { margin-top: 6px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.7rem; letter-spacing: 0.04em; color: var(--text-muted); }
+    .about-grid { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 48px; align-items: start; }
+    .about-text p { color: var(--text-muted); line-height: 1.75; margin-bottom: 14px; }
+    .loop { margin-top: 22px; width: min(100%, 440px); height: auto; }
+    .about-info-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .about-info-list li {
+      display: grid; grid-template-columns: 28px 92px 1fr; gap: 10px; align-items: center;
+      font-size: 0.92rem; min-height: 44px;
+    }
+    .about-info-list svg { color: var(--hover); }
+    .info-label { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+    .info-value { color: var(--text); }
+    .about-info-list a { color: var(--hover); text-decoration: none; }
+    .about-info-list a:hover { text-decoration: underline; }
+    .skill-cat-title { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .section:not(.section-light) .skill-cat-title { color: var(--hover); }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      padding: 6px 12px; background: rgba(37,99,235,0.1); border: 1px solid rgba(37,99,235,0.18);
+      border-radius: 8px; font-size: 0.82rem; font-weight: 500; color: #1E293B;
+    }
+    .section:not(.section-light) .skill-tag { color: #E2E8F0; background: rgba(37,99,235,0.14); border-color: rgba(56,189,248,0.16); }
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--accent), transparent); }
+    .timeline-item { position: relative; margin-bottom: 36px; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -26px; top: 8px; width: 11px; height: 11px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,0.18);
+    }
+    .section-light .timeline-item::before { box-shadow: 0 0 0 4px rgba(37,99,235,0.12); }
+    .timeline-date { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.75rem; color: var(--hover); margin-bottom: 6px; }
+    .section-light .timeline-date { color: var(--accent); }
+    .timeline-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .section-light .timeline-title { color: var(--text-dark); }
+    .timeline-sub { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 8px; }
+    .section-light .timeline-sub, .section-light .timeline-desc { color: #475569; }
+    .timeline-desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.7; }
+    .group-label { margin: 8px 0 16px; }
+    .cert-card { align-items: flex-start; gap: 14px; }
+    .cert-icon, .contact-icon {
+      flex: 0 0 auto; width: 42px; height: 42px; border-radius: 10px;
+      background: rgba(37,99,235,0.14); color: var(--hover);
+      display: grid; place-items: center;
+    }
+    .cert-body { min-width: 0; flex: 1; }
+    .cert-name { font-size: 0.98rem; font-weight: 700; line-height: 1.35; margin-bottom: 4px; }
+    .cert-issuer { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; }
+    .cert-date { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.72rem; color: var(--hover); }
+    .cert-go { margin-left: auto; align-self: center; color: var(--hover); opacity: 0; transition: opacity .18s var(--ease); }
+    .cert-card:hover .cert-go, .cert-card:focus-visible .cert-go { opacity: 1; }
+    .badge-card { text-align: left; display: block; }
+    .badge-mark {
+      width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+      border: 1px solid rgba(37,99,235,0.25); background: rgba(37,99,235,0.08); color: var(--accent); margin-bottom: 16px;
+    }
+    .badge-name { font-weight: 750; margin-bottom: 4px; color: var(--text-dark); }
+    .badge-platform { font-size: 0.82rem; color: #64748B; margin-bottom: 16px; }
+    .badge-link {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 12px;
+      font-size: 0.82rem; font-weight: 650; color: var(--accent); text-decoration: none;
+      border: 1px solid rgba(37,99,235,0.25); border-radius: 10px;
+    }
+    .badge-link:hover { background: rgba(37,99,235,0.06); }
+    .passion-card h3 { font-size: 1.02rem; font-weight: 750; margin: 12px 0 8px; color: var(--text-dark); }
+    .passion-card p { font-size: 0.9rem; color: #475569; line-height: 1.65; }
+    .passion-ico { color: var(--accent); }
+    .passion-full-section { margin-top: 56px; }
+    .passion-block { margin-bottom: 32px; }
+    .passion-block-title { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; font-weight: 750; color: var(--text-dark); margin-bottom: 10px; }
+    .passion-block p { font-size: 0.92rem; color: #475569; line-height: 1.75; margin-bottom: 10px; }
+    .passion-block ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .passion-block ul li { position: relative; padding-left: 18px; font-size: 0.92rem; color: #475569; line-height: 1.65; }
+    .passion-block ul li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 1px; background: var(--accent); }
+    .passion-quote { border-left: 2px solid var(--accent); padding: 10px 14px; margin: 14px 0; background: rgba(37,99,235,0.05); font-style: italic; font-size: 0.92rem; color: #334155; }
+    .science-image-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+    .science-image { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px; }
+    .science-image img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .science-image-caption { margin-top: 8px; font-size: 0.8rem; color: #64748B; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .contact-intro h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: -0.03em; margin-bottom: 12px; }
+    .contact-intro p { color: var(--text-muted); max-width: 46ch; }
+    .contact-items { display: flex; flex-direction: column; gap: 12px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 14px; padding: 14px 16px; min-height: 72px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      text-decoration: none; color: inherit; transition: border-color .18s var(--ease), transform .18s var(--ease);
+    }
+    a.contact-item:hover { border-color: var(--hover); transform: translateX(3px); }
+    .contact-label { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+    .contact-value { font-weight: 650; }
+    footer { border-top: 1px solid var(--border); padding: 28px 24px 36px; text-align: center; font-size: 0.82rem; color: var(--text-muted); }
+    footer a { color: var(--hover); }
+    @media (max-width: 980px) {
+      .hero-inner, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-inner { justify-items: center; text-align: center; gap: 28px; }
+      .hero-photo { position: relative; top: auto; right: auto; transform: none; margin: 28px auto; }
+      .hero-eyebrow { justify-content: center; }
+      .hero-bio, .hero-domains, .hero-cta, .hero-stats { justify-content: center; }
+      .hero-bio { margin-inline: auto; }
+      .hero-domains, .hero-cta, .hero-stats { display: flex; }
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .section { padding: 72px 0; }
+      .grid-2, .science-image-grid { grid-template-columns: 1fr; }
+      .hero-photo { width: 200px; height: 200px; }
+      .hero-stats { gap: 16px; flex-wrap: wrap; }
+      .about-info-list li { grid-template-columns: 28px 1fr; }
+      .info-label { grid-column: 2; }
+      .info-value { grid-column: 2; }
+      .cert-go { opacity: 1; }
+    }
+    @media (hover: none) { .cert-go { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/refinements.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <nav id="navbar" aria-label="Sezioni">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">AT<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">Chi sono</a></li>
+        <li><a href="#skills">Competenze</a></li>
+        <li><a href="#experience">Esperienze</a></li>
+        <li><a href="#education">Formazione</a></li>
+        <li><a href="#certifications">Certificazioni</a></li>
+        <li><a href="#badges">Badge</a></li>
+        <li><a href="#passions">Passioni</a></li>
+        <li><a href="#contact">Contatti</a></li>
+      </ul>
+      <button class="nav-burger" id="burgerBtn" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="mobileMenu">
+    <a href="#about">Chi sono</a>
+    <a href="#skills">Competenze</a>
+    <a href="#experience">Esperienze</a>
+    <a href="#education">Formazione</a>
+    <a href="#certifications">Certificazioni</a>
+    <a href="#badges">Badge</a>
+    <a href="#passions">Passioni</a>
+    <a href="#contact">Contatti</a>
+  </div>
+
+  <main id="contenuto">
+    <section id="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <p class="hero-eyebrow">Informatica · Elettronica · Automazione</p>
+            <h1 class="hero-name">Antonio<br><span class="surname">Tagarelli</span></h1>
+            <div class="hero-photo">
+              <img src="immagini/foto.webp" width="777" height="900" alt="Ritratto di Antonio Tagarelli" fetchpriority="high" decoding="async" />
+            </div>
+            <p class="hero-role">Profilo tecnico meccatronico</p>
+            <p class="hero-bio">Perito delle telecomunicazioni, diplomato con 100/100, e Tecnico Superiore in formazione. Mi oriento all’integrazione tra software, elettronica e sistemi automatici, con una base documentata su reti, cybersecurity e IoT.</p>
+            <ul class="hero-domains" aria-label="Ambiti del profilo">
+              <li>Software</li>
+              <li>Hardware</li>
+              <li>Fabbrica</li>
+            </ul>
+            <div class="hero-cta">
+              <a href="#contact" class="btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>
+                Contattami
+              </a>
+              <a href="#certifications" class="btn-outline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13.5-1.2 6.2L12 17l4.2 2.7L15 13.5"/></svg>
+                Certificazioni
+              </a>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <div class="hero-stat-value">9</div>
+                <div class="hero-stat-label">Certificazioni Cisco</div>
+              </div>
+              <div>
+                <div class="hero-stat-value">6</div>
+                <div class="hero-stat-label">Attestati</div>
+              </div>
+              <div>
+                <div class="hero-stat-value">1</div>
+                <div class="hero-stat-label">Badge Credly</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Profilo</span>
+          <h2 class="section-title">Chi sono</h2>
+          <p class="section-sub">Formazione tecnica, un contesto operativo reale e una specializzazione ancora aperta.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>Mi chiamo Antonio Tagarelli. Ho conseguito il diploma di perito tecnico delle telecomunicazioni all’IISS G. Marconi di Bari, con votazione 100/100. Dal 2025 frequento l’ITS A. Cuccovillo come Tecnico Superiore — Higher Technician 4.0, percorso previsto fino al 2027.</p>
+            <p>Il profilo che sto costruendo collega informatica, elettronica e automazione: dal codice e dai sistemi embedded fino a reti, sensori e contesti industriali. Il mio percorso di formazione si concentra sull’integrazione tra queste discipline.</p>
+            <p>Nell’aprile 2024 ho partecipato a un PCTO di 34,5 ore presso il 2° Reparto Tecnico Comunicazioni dell’Aeronautica Militare, a Bari Palese. Nel 2026 ho proseguito con corsi Cisco su IoT, trasformazione digitale e Packet Tracer.</p>
+            <svg class="loop" viewBox="0 0 440 78" role="img" aria-label="Schema: sensore, controllo, attuatore">
+              <title>Dal segnale all’attuazione</title>
+              <line x1="78" y1="28" x2="186" y2="28" stroke="#38BDF8" stroke-width="1"/>
+              <line x1="254" y1="28" x2="362" y2="28" stroke="#38BDF8" stroke-width="1"/>
+              <circle cx="46" cy="28" r="5" fill="#38BDF8"/>
+              <circle cx="220" cy="28" r="5" fill="#2563EB"/>
+              <circle cx="394" cy="28" r="5" fill="#38BDF8"/>
+              <text x="46" y="58" text-anchor="middle" fill="#94A3B8" font-size="12" font-family="IBM Plex Mono, monospace">Sensore</text>
+              <text x="220" y="58" text-anchor="middle" fill="#94A3B8" font-size="12" font-family="IBM Plex Mono, monospace">Controllo</text>
+              <text x="394" y="58" text-anchor="middle" fill="#94A3B8" font-size="12" font-family="IBM Plex Mono, monospace">Attuatore</text>
+            </svg>
+          </div>
+          <ul class="about-info-list reveal">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>
+              <span class="info-label">Città</span>
+              <span class="info-value">Torre a Mare, Bari</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>
+              <span class="info-label">Email</span>
+              <a href="mailto:antonio.tagarelli.05@gmail.com">antonio.tagarelli.05@gmail.com</a>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h4l1 3h5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M9 17h.01M12 17h.01M15 17h.01"/></svg>
+              <span class="info-label">Telefono</span>
+              <a href="tel:+393454023731">+39 345 4023731</a>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5L12 14 4 9.5Z"/><path d="M8 11.5V16c1.4 1.3 2.8 2 4 2s2.6-.7 4-2v-4.5"/></svg>
+              <span class="info-label">Diploma</span>
+              <span class="info-value">IISS G. Marconi · 100/100</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg>
+              <span class="info-label">In corso</span>
+              <span class="info-value">ITS Cuccovillo · HT 4.0</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section section-light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Hard Skills</span>
+          <h2 class="section-title">Aree tecniche</h2>
+          <p class="section-sub">Strumenti già usati in formazione e ambiti del profilo Higher Technician 4.0.</p>
+          <p class="section-note">PLC, robotica, CAD e CNC/CAM fanno parte della specializzazione in corso. Non li presento come esperienza professionale autonoma.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card reveal">
+            <h3 class="skill-cat-title">Software</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">C++</span>
+              <span class="skill-tag">C#</span>
+              <span class="skill-tag">HTML</span>
+              <span class="skill-tag">CSS</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">Database SQL</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">MIT App Inventor</span>
+              <span class="skill-tag">Programmazione a blocchi</span>
+            </div>
+          </article>
+          <article class="card reveal">
+            <h3 class="skill-cat-title">Hardware ed elettronica</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Circuiti ed elettrotecnica</span>
+              <span class="skill-tag">Multisim</span>
+              <span class="skill-tag">Sensori e attuatori</span>
+              <span class="skill-tag">Sistemi embedded</span>
+              <span class="skill-tag">Arduino</span>
+              <span class="skill-tag">Microcontrollori</span>
+              <span class="skill-tag">Raspberry Pi</span>
+              <span class="skill-tag">Tinkercad</span>
+            </div>
+          </article>
+          <article class="card reveal">
+            <h3 class="skill-cat-title">Automazione e industria 4.0</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">PLC e robotica</span>
+              <span class="skill-tag">IoT</span>
+              <span class="skill-tag">CAD</span>
+              <span class="skill-tag">CNC/CAM</span>
+              <span class="skill-tag">Industria 4.0</span>
+              <span class="skill-tag">Sistemi CAME</span>
+              <span class="skill-tag">Domotica</span>
+              <span class="skill-tag">Automazione</span>
+            </div>
+          </article>
+          <article class="card reveal">
+            <h3 class="skill-cat-title">Reti e sicurezza</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Reti domestiche e aziendali</span>
+              <span class="skill-tag">Cablaggio strutturato</span>
+              <span class="skill-tag">Cisco Packet Tracer</span>
+              <span class="skill-tag">CCNA</span>
+              <span class="skill-tag">TCP/IP</span>
+              <span class="skill-tag">Fondamenti di cybersecurity</span>
+              <span class="skill-tag">Sicurezza delle reti</span>
+            </div>
+          </article>
+          <article class="card reveal">
+            <h3 class="skill-cat-title">Trasversali</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Problem solving</span>
+              <span class="skill-tag">Lavoro in team</span>
+              <span class="skill-tag">Apprendimento continuo</span>
+              <span class="skill-tag">Resilienza</span>
+              <span class="skill-tag">Autodisciplina</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Campo</span>
+          <h2 class="section-title">Esperienza applicativa</h2>
+          <p class="section-sub">Formazione sul campo e applicazione delle competenze tecniche.</p>
+        </div>
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <div class="timeline-date">8 – 12 aprile 2024 · 34,5 ore</div>
+            <h3 class="timeline-title">PCTO — Competenze trasversali e orientamento</h3>
+            <p class="timeline-sub">Aeronautica Militare · 2° Reparto Tecnico Comunicazioni · Bari Palese</p>
+            <p class="timeline-desc">Partecipazione presso il 2° Reparto Tecnico Comunicazioni, nell’ambito della 4ª Brigata Telecomunicazioni e Sistemi per la Difesa Aerea e Assistenza al Volo. Ho osservato attività legate ai sistemi di comunicazione in un contesto operativo, con riferimento a coordinamento e gestione di sistemi complessi. L’attestato di partecipazione è del 18 luglio 2024.</p>
+            <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap">
+              <span class="pill">Telecomunicazioni</span>
+              <span class="pill">Sistemi di comunicazione</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section section-light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Percorso</span>
+          <h2 class="section-title">Formazione</h2>
+          <p class="section-sub">Base tecnica, poi specializzazione superiore ancora in corso.</p>
+        </div>
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <div class="timeline-date">2019 – 2024</div>
+            <h3 class="timeline-title">Diploma di perito tecnico delle telecomunicazioni</h3>
+            <p class="timeline-sub">IISS G. Marconi · Bari</p>
+            <p class="timeline-desc">Percorso quinquennale di istruzione tecnica, indirizzo telecomunicazioni. Diploma conseguito con <strong>100/100</strong>. Materie di riferimento: sistemi e reti, telecomunicazioni, elettronica, informatica e matematica.</p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">2025 – 2027 · in corso</div>
+            <h3 class="timeline-title">Tecnico Superiore — Higher Technician 4.0</h3>
+            <p class="timeline-sub">ITS A. Cuccovillo · Bari</p>
+            <p class="timeline-desc">Specializzazione in corso sull’integrazione tra informatica, elettronica, automazione e sistemi industriali intelligenti. Prosegue il lavoro su software, hardware embedded, IoT e strumenti tipici dell’industria 4.0.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Credenziali</span>
+          <h2 class="section-title">Certificazioni e attestati</h2>
+          <p class="section-sub">Nove corsi Cisco Networking Academy e gli attestati di percorsi scolastici. Nel 2026: IoT e trasformazione digitale, Packet Tracer.</p>
+        </div>
+        <p class="skill-cat-title group-label">Cisco Networking Academy</p>
+        <div class="grid-2" style="margin-bottom:36px">
+          <a class="card cert-card" href="pages/certificato_get_conected.html">
+            <span class="cert-icon" aria-hidden="true">📡</span>
+            <span class="cert-body"><span class="cert-name">Get Connected</span><span class="cert-issuer">Cisco Networking Academy</span><span class="cert-date">23 aprile 2020</span></span>
+            <span class="cert-go" aria-hidden="true">→</span>
+          </a>
+          <a class="card cert-card" href="pages/certificato_Introduction_to_Cybersecurity.html">
+            <span class="cert-icon" aria-hidden="true">🔐</span>
+            <span class="cert-body"><span class="cert-name">Introduction to Cybersecurity</span><span class="cert-issuer">Cisco Networking Academy</span><span class="cert-date">12 settembre 2022</span></span>
+            <span class="cert-go" aria-hidden="true">→</span>
+          </a>
+          <a class="card cert-card" href="pages/certificato_CCNAv7_Introduzione_alle_Reti.html">
+            <span class="cert-icon" aria-hidden="true">🔗</span>
+            <span class="cert-body"><span class="cert-name">CCNAv7 - Introduzione alle Reti</span><span class="cert-issuer">Cisco Networking Academy</span><span class="cert-date">28 maggio 2024</span></span>
+            <span class="cert-go" aria-hidden="true">→</span>
+          </a>
+          <a class="card cert-card" href="pages/certificato_Introduction_to_IoT_and_Digital_Transformation.html">
+            <span class="cert-icon" aria-hidden="true">🌍</span>
+            <span class="cert-body"><span class="cert-name">Introduction to IoT and Digital Transformation</span><span class="cert-issuer">Cisco Networking Academy</span><span class="cert-date">4 febbraio 2026</span></span>
+            <span class="cert-go" aria-hidden="true">→</span>
+          </a>
+          <a class="card cert-card" href="pages/certificato_IT_Essentials.html">
+            <span class="cert-icon" aria-hidden="true">💻</span>
+            <span class="cert-body"><span class="cert-name">IT Essentials</span><span class="cert-issuer">Cisco Networking Academy</span><span class="cert-date">4 febbraio 2026</span></span>
+            <span class="cert-go" aria-hidden="true">→</span>
+          </a>
+          <a class="card cert-card" href="pages/certificato_Getting_Started_with_Cisco_Packet_Tracer.html">
+            <span class="cert-icon" aria-hidden="true">🖥️</span>
+            <span class="cert-body"><span class="cert-name">Getting Started with Cisco Packet Tracer</span><span class="cert-issuer">Cisco Networking Academy</span><span class="cert-date">29 aprile 2026</span></span>
+            <span class="cert-go" aria-hidden="true">→</span>
+          </a>
+          <a class="card cert-card" href="pages/certificato_Exploring_Networking_with_Cisco_Packet_Tracer.html">
+            <span class="cert-icon" aria-hidden="true">🖧</span>
+            <span class="cert-body"><span class="cert-name">Exploring Networking with Cisco Packet Tracer</span><span class="cert-issuer">Cisco Networking Academy</span><span class="cert-date">30 aprile 2026</span></span>
+            <span class="cert-go" aria-hidden="true">→</span>
+          </a>
+          <a class="card cert-card" href="pages/certificato_Exploring_Internet_of_Things_with_Cisco_Packet_Tracer.html">
+            <span class="cert-icon" aria-hidden="true">📘</span>
+            <span class="cert-body"><span class="cert-name">Exploring Internet of Things with Cisco Packet Tracer</span><span class="cert-issuer">Cisco Networking Academy</span><span class="cert-date">30 aprile 2026</span></span>
+            <span class="cert-go" aria-hidden="true">→</span>
+          </a>
+          <a class="card cert-card" href="pages/certificato_Introduction_to_Packet_Tracer.html">
+            <span class="cert-icon" aria-hidden="true">📙</span>
+            <span class="cert-body"><span class="cert-name">Introduction to Packet Tracer</span><span class="cert-issuer">Cisco Networking Academy</span><span class="cert-date">30 aprile 2026</span></span>
+            <span class="cert-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="skill-cat-title group-label">Attestati e programmi</p>
+        <div class="grid-2">
+          <a class="card cert-card" href="pages/attestato_CAME_E_Learning.html">
+            <span class="cert-icon" aria-hidden="true">📚</span>
+            <span class="cert-body"><span class="cert-name">CAME E-Learning</span><span class="cert-issuer">CAME Group</span><span class="cert-date">28 aprile 2022</span></span>
+            <span class="cert-go" aria-hidden="true">→</span>
+          </a>
+          <a class="card cert-card" href="pages/attestato_PON_Laboratorio_di_Domotica.html">
+            <span class="cert-icon" aria-hidden="true">🏠</span>
+            <span class="cert-body"><span class="cert-name">Attestato PON Laboratorio di Domotica</span><span class="cert-issuer">PON — Programma Operativo Nazionale</span><span class="cert-date">6 maggio 2022</span></span>
+            <span class="cert-go" aria-hidden="true">→</span>
+          </a>
+          <a class="card cert-card" href="pages/attestato_Digitale_RFI.html">
+            <span class="cert-icon" aria-hidden="true">🚉</span>
+            <span class="cert-body"><span class="cert-name">Attestato Digitale RFI</span><span class="cert-issuer">Rete Ferroviaria Italiana</span><span class="cert-date">29 novembre 2022</span></span>
+            <span class="cert-go" aria-hidden="true">→</span>
+          </a>
+          <a class="card cert-card" href="pages/attestato_Digitale_Facciamo_Luce.html">
+            <span class="cert-icon" aria-hidden="true">💡</span>
+            <span class="cert-body"><span class="cert-name">Attestato Digitale Facciamo Luce</span><span class="cert-issuer">Progetto PCTO</span><span class="cert-date">30 marzo 2023</span></span>
+            <span class="cert-go" aria-hidden="true">→</span>
+          </a>
+          <a class="card cert-card" href="pages/attestato_Sicurezza_Studenti_Lavoratori.html">
+            <span class="cert-icon" aria-hidden="true">🛡️</span>
+            <span class="cert-body"><span class="cert-name">Certificazione Sicurezza sul Lavoro - Rischio Alto</span><span class="cert-issuer">IISS G. Marconi</span><span class="cert-date">17 marzo 2022 – 19 marzo 2024</span></span>
+            <span class="cert-go" aria-hidden="true">→</span>
+          </a>
+          <a class="card cert-card" href="pages/attestato_Aeronautica_Militare_2_RTC.html">
+            <span class="cert-icon" aria-hidden="true">✈️</span>
+            <span class="cert-body"><span class="cert-name">Attestato Aeronautica Militare - 2° RTC</span><span class="cert-issuer">Aeronautica Militare · 2° Reparto Tecnico Comunicazioni</span><span class="cert-date">18 luglio 2024</span></span>
+            <span class="cert-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="badges" class="section section-light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Verifica</span>
+          <h2 class="section-title">Badge digitali</h2>
+          <p class="section-sub">Il badge Cisco su Credly, con accesso alla credenziale pubblica.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card badge-card reveal">
+            <div class="badge-mark" aria-hidden="true">🏅</div>
+            <h3 class="badge-name">Cisco Badge</h3>
+            <p class="badge-platform">Credly · Cisco Networking Academy</p>
+            <a class="badge-link" href="https://www.credly.com/badges/678eb0a1-c255-4cfc-9f16-9ae17d3fbbe2/public_url" target="_blank" rel="noopener noreferrer">Verifica su Credly</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="passions" class="section section-light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Interessi</span>
+          <h2 class="section-title">Passioni</h2>
+          <p class="section-sub">Basket, disciplina personale e curiosità per la ricerca scientifica. Il testo esteso resta quello del portfolio di partenza.</p>
+        </div>
+        <div class="grid-3" style="margin-bottom:8px">
+          <article class="card passion-card reveal">
+            <svg class="passion-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4c2 2.4 2 13.6 0 16M4 12h16M6.5 7.5c2 .8 8.5.8 11 0M6.5 16.5c2-.8 8.5-.8 11 0"/></svg>
+            <h3>Basket</h3>
+            <p>Disciplina, gioco di squadra e costanza sotto pressione.</p>
+          </article>
+          <article class="card passion-card reveal">
+            <svg class="passion-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19V6l7-2 7 2v13l-7 2-7-2Z"/><path d="M12 4v15"/></svg>
+            <h3>Crescita personale</h3>
+            <p>David Goggins, Can’t Hurt Me: autodisciplina, resilienza, miglioramento continuo.</p>
+          </article>
+          <article class="card passion-card reveal">
+            <svg class="passion-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M18.4 5.6l-2 2M7.6 16.4l-2 2"/></svg>
+            <h3>Ricerca scientifica</h3>
+            <p>CERN e LHC, materia oscura e antimateria. ITER e l’energia da fusione.</p>
+          </article>
+        </div>
+        <div class="passion-full-section reveal">
+
+        <!-- SPORT E CRESCITA PERSONALE -->
+        <div class="passion-block">
+          <div class="passion-block-title">
+            <span>🏀</span> Sport e crescita personale
+          </div>
+          <p>
+            Pratico e seguo il basket, uno sport che mi ha aiutato a sviluppare disciplina, spirito di squadra, costanza e
+            capacità di gestione della pressione nei momenti decisionali. Lo considero un contesto utile per allenare
+            competenze trasversali applicabili anche in ambito professionale, come la collaborazione e la resilienza.
+          </p>
+          <p>
+            Accanto allo sport, nutro un forte interesse per la crescita personale e la mentalità orientata al miglioramento
+            continuo. In particolare, il libro "Can't Hurt Me" di David Goggins ha avuto un forte impatto sul mio modo di
+            affrontare le difficoltà, trasmettendomi valori come autodisciplina, perseveranza e responsabilità personale.
+          </p>
+          <p>
+            L'approccio dell'autore, ex Navy SEAL e atleta di endurance, enfatizza il superamento dei limiti mentali e la
+            capacità di affrontare le difficoltà con costanza e determinazione. In questo contesto, una delle frasi che meglio
+            rappresenta questa mentalità è:
+          </p>
+          <div class="passion-quote">
+            "When your mind tells you you're done, you're only at 40%"
+          </div>
+          <p>
+            che sintetizza l'idea che il margine di resistenza e crescita sia spesso molto superiore a quello percepito.
+          </p>
+          <p>
+            Altre espressioni che riassumono questa filosofia sono "I don't stop when I'm tired. I stop when I'm done" e
+            "Stay hard", che richiamano una mentalità basata sulla continuità, la resilienza e il miglioramento costante.
+          </p>
+          <p>
+            Nel complesso, queste esperienze hanno contribuito a sviluppare un atteggiamento mentale orientato alla crescita,
+            alla disciplina e al miglioramento progressivo, che considero fondamentali anche in ambito professionale.
+          </p>
+        </div>
+
+        <!-- LETTURA E APPRENDIMENTO -->
+        <div class="passion-block">
+          <div class="passion-block-title">
+            <span>📚</span> Lettura e apprendimento continuo
+          </div>
+          <p>
+            Mi piace leggere libri, manga e novel che affrontano temi legati alla strategia, alla leadership, alla psicologia
+            e all'innovazione. Apprezzo particolarmente opere che stimolano il pensiero critico e la capacità di osservare i
+            problemi da prospettive differenti.
+          </p>
+        </div>
+
+        <!-- CINEMA, SERIE TV E OPERE DI ANIMAZIONE -->
+        <div class="passion-block">
+          <div class="passion-block-title">
+            <span>🎬</span> Cinema, serie TV e opere di animazione
+          </div>
+          <p>
+            Nel tempo libero seguo film, serie TV e opere di animazione, in
+            particolare di fantascienza e fantasy, che affrontano temi legati
+            alla scienza, alla tecnologia, alla strategia, alla leadership e ai
+            sistemi complessi. Al di là dell'aspetto narrativo, apprezzo le
+            opere che stimolano la curiosità e favoriscono una mentalità
+            orientata all'analisi, alla risoluzione dei problemi e
+            all'apprendimento continuo.
+          </p>
+          <p>Tra quelle che ho maggiormente apprezzato:</p>
+          <ul>
+            <li>
+              <strong>Dr. Stone</strong>, per
+              l'approccio fortemente basato sul metodo scientifico e
+              sull'ingegneria. L'opera valorizza osservazione, sperimentazione e
+              miglioramento continuo, affrontando temi che spaziano dalla chimica
+              all'elettrotecnica, dalle telecomunicazioni alla meccanica e
+              all'automazione.
+            </li>
+            <li>
+              <strong>Code Geass</strong>, per
+              gli aspetti legati alla strategia, alla leadership e alla gestione
+              di situazioni complesse. Ho trovato particolarmente interessanti le
+              dinamiche decisionali, il coordinamento delle risorse e i concetti
+              di integrazione tra software, hardware e sistemi meccatronici.
+            </li>
+            <li>
+              <strong>86 Eighty-Six</strong>,
+              per l'attenzione dedicata alle comunicazioni, ai sistemi autonomi,
+              al coordinamento tra unità e all'impiego di tecnologie avanzate.
+              Molti elementi richiamano i moderni sistemi di comando e controllo e
+              sottolineano l'importanza della cooperazione e della leadership
+              sotto pressione.
+            </li>
+            <li>
+              <strong>Attack on Titan</strong>,
+              per la rappresentazione delle dinamiche organizzative, della
+              gestione delle crisi e della pianificazione strategica. L'opera
+              approfondisce inoltre aspetti psicologici e decisionali legati alla
+              responsabilità e al lavoro di squadra.
+            </li>
+            <li>
+              <strong>The 100</strong>, che ha
+              alimentato il mio interesse verso l'ingegneria dei sistemi, la
+              gestione delle risorse, la cooperazione e gli ambienti complessi,
+              introducendo anche tematiche legate alle stazioni spaziali e ai
+              sistemi chiusi.
+            </li>
+            <li>
+              <strong>The Flash</strong>, per i
+              numerosi riferimenti alla fisica moderna e alla cosmologia. Pur
+              trattandosi di una rappresentazione in parte speculativa, la serie
+              ha contribuito ad accrescere la mia curiosità verso argomenti quali
+              acceleratori di particelle, materia oscura e antimateria. In
+              particolare, mi ha spinto ad approfondire le attività del CERN di
+              Ginevra e del Large Hadron Collider (LHC), il più grande
+              acceleratore di particelle al mondo, utilizzato per studiare le
+              proprietà fondamentali della materia e comprendere fenomeni ancora
+              oggi oggetto di ricerca, come la natura della materia oscura e
+              l'asimmetria tra materia e antimateria.
+            </li>
+            <li>
+              <strong>Oppenheimer</strong>, per la ricostruzione storica e
+              scientifica dello sviluppo della fisica nucleare e del Progetto
+              Manhattan. Il film mi ha permesso di approfondire il contributo
+              della ricerca fondamentale al progresso tecnologico e di riflettere
+              sul rapporto tra innovazione scientifica, responsabilità etica e
+              impatto delle tecnologie avanzate sulla società.
+            </li>
+          </ul>
+          <p style="margin-top:16px">
+            Ritengo che questi interessi riflettano la mia naturale curiosità
+            verso la scienza, la tecnologia e i sistemi complessi, oltre a una
+            forte propensione all'apprendimento continuo e all'approfondimento di
+            tematiche interdisciplinari, caratteristiche che considero importanti
+            anche in ambito professionale.
+          </p>
+        </div>
+
+        <div class="passion-block">
+          <div class="passion-block-title">
+            <span>🔬</span> Ricerca scientifica, fisica delle particelle ed energia da fusione
+          </div>
+          <p>
+            Parallelamente agli interessi cinematografici, seguo con
+            particolare curiosità gli sviluppi della ricerca scientifica
+            internazionale nei settori della fisica delle particelle, delle
+            tecnologie avanzate e dell'energia da fusione.
+          </p>
+          <p>
+            Nutro un forte interesse per le attività del <strong>CERN di
+            Ginevra</strong>, centro di eccellenza mondiale nella ricerca
+            fondamentale, e per il <strong>Large Hadron Collider (LHC)</strong>,
+            il più grande acceleratore di particelle mai realizzato. Mi
+            affascinano in particolare gli studi sulla materia oscura e
+            sull'antimateria, temi che rappresentano alcune delle principali
+            sfide della fisica contemporanea.
+          </p>
+
+          <p>
+            Trovo particolarmente interessante come le competenze sviluppate dal
+            CERN nel campo dei magneti superconduttori, dei materiali avanzati e
+            delle tecnologie criogeniche vengano infatti condivise con grandi
+            progetti internazionali, tra cui <strong>ITER (International
+            Thermonuclear Experimental Reactor)</strong>, il più importante
+            programma mondiale dedicato alla fusione nucleare controllata.
+          </p>
+
+          <div class="science-image-grid">
+            <div class="science-image">
+              <img src="immagini/lhc.webp" width="1200" height="675" alt="Acceleratore di particelle Large Hadron Collider (LHC)" decoding="async" loading="lazy" />
+              <div class="science-image-caption">Acceleratore di particelle Large Hadron Collider (LHC)</div>
+            </div>
+
+          <div class="science-image">
+              <img src="immagini/tokamak.webp" width="1400" height="788" alt="Reattore Tokamak" decoding="async" loading="lazy" />
+              <div class="science-image-caption">Reattore Tokamak</div>
+            </div>
+          </div>
+
+          <p>
+            Seguire l'evoluzione di ITER, attualmente in costruzione a
+            Cadarache in Francia, ha ulteriormente rafforzato il mio interesse
+            verso i sistemi complessi, la superconduttività, la fisica dei plasmi e
+            le tecnologie necessarie per riprodurre sulla Terra i processi che
+            alimentano il Sole. Trovo particolarmente stimolante la collaborazione
+            internazionale che coinvolge Europa, Stati Uniti, Giappone, India,
+            Cina, Corea del Sud e altri partner, esempio concreto di come la
+            ricerca scientifica e l'ingegneria possano contribuire allo sviluppo
+            di tecnologie sostenibili per il futuro.
+          </p>
+          <p>
+            Più in generale, considero la ricerca scientifica e le grandi
+            infrastrutture tecnologiche un'importante fonte di ispirazione, poiché
+            dimostrano come la collaborazione interdisciplinare, l'innovazione e la
+            continua ricerca di nuove soluzioni siano elementi fondamentali per
+            affrontare le sfide tecnologiche del futuro.
+          </p>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Contatti</span>
+          <h2 class="section-title">Come raggiungermi</h2>
+        </div>
+        <div class="contact-grid reveal">
+          <div class="contact-intro">
+            <h2>Resto reperibile.</h2>
+            <p>Per opportunità lavorative, stage, collaborazioni e qualsiasi domanda riguardante il mio percorso. Non esitare a contattarm</p>
+          </div>
+          <div class="contact-items">
+            <a class="contact-item" href="mailto:antonio.tagarelli.05@gmail.com">
+              <span class="contact-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg></span>
+              <span><span class="contact-label">Email</span><span class="contact-value">antonio.tagarelli.05@gmail.com</span></span>
+            </a>
+            <a class="contact-item" href="tel:+393454023731">
+              <span class="contact-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3h3l1 4-2 1a12 12 0 0 0 6 6l1-2 4 1v3a2 2 0 0 1-2 2A16 16 0 0 1 6 5a2 2 0 0 1 2-2Z"/></svg></span>
+              <span><span class="contact-label">Telefono</span><span class="contact-value">+39 345 4023731</span></span>
+            </a>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
+              <span><span class="contact-label">Posizione</span><span class="contact-value">Torre a Mare, Bari, Puglia</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Antonio Tagarelli</p>
+    <p style="margin-top:8px">Autorizzo il trattamento dei dati personali ai sensi del D.Lgs. 196/2003, come modificato dal D.Lgs. 101/2018, e del Regolamento (UE) 2016/679.</p>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

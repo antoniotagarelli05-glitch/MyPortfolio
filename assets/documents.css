@@ -1,0 +1,22 @@
+/* Shared finishing for all document pages, without altering their content. */
+html { color-scheme: dark; }
+body { font-family: Inter, system-ui, sans-serif; background: #0f172a; line-height: 1.6; }
+svg { vertical-align: middle; flex-shrink: 0; }
+:focus-visible { outline: 3px solid #38bdf8; outline-offset: 4px; }
+.certificate-card { color-scheme: light; padding: 0; border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.25); border: 1px solid #334155; }
+.certificate-header { background: #1e293b; }
+.certificate-header h1 { line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
+.certificate-header::before { display: none; }
+.certificate-badge { padding: 28px; }
+.badge-icon { background: #eff6ff; box-shadow: inset 0 0 0 1px #dbeafe; }
+.skill-tag { background: #eff6ff; color: #1e40af; border: 1px solid #dbeafe; }
+.btn-primary { background: #1d4ed8; }
+.verification-badge { margin-left: 28px; }
+.breadcrumb a { color: #7dd3fc; }
+.detail-row { gap: 20px; }
+.detail-value { text-align: right; overflow-wrap: anywhere; }
+.document-card, .facts, .page-nav a { transition: border-color .25s ease, box-shadow .25s ease; }
+.page-nav a:hover { border-color: var(--accent, #38bdf8); box-shadow: 0 8px 22px rgba(0,0,0,.15); }
+.button:active, .btn:active { scale: .98; }
+@media(max-width:600px) { .detail-value { text-align: left; } .certificate-header h1 { overflow-wrap: anywhere; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .btn, .button { transform: none !important; scale: none !important; } }

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Formazione in materia di salute e sicurezza sui luoghi di lavoro, con attestato del 2022 e corso integrativo per la classe di rischio alto nel 2024.">
+  <title>Sicurezza sul lavoro — Antonio Tagarelli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750&amp;display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #f8fafc;
+  --muted: #b0bfd1;
+  --border: #334155;
+  --accent: #38bdf8;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, 'Segoe UI', sans-serif; line-height: 1.65; }
+body[data-theme="domotica"] { --accent: #5eead4; }
+body[data-theme="rfi"] { --accent: #fda4af; }
+body[data-theme="luce"] { --accent: #bef264; }
+body[data-theme="sicurezza"] { --accent: #fcd34d; }
+body[data-theme="aeronautica"] { --accent: #93c5fd; }
+::selection { background: var(--accent); color: var(--bg); }
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 4px; }
+a:hover { color: var(--accent); }
+svg { flex: 0 0 auto; vertical-align: middle; }
+.shell { width: min(1100px, calc(100% - 64px)); margin-inline: auto; }
+.skip-link { position: absolute; top: -100px; left: 16px; z-index: 5; background: var(--accent); color: var(--bg); padding: 12px 20px; }
+.skip-link:focus { top: 12px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 88px; border-bottom: 1px solid var(--border); }
+.identity { text-decoration: none; font-weight: 700; letter-spacing: -.02em; }
+.back-link { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: .875rem; text-decoration: none; padding-block: 12px; }
+.breadcrumbs { margin-block: 26px 38px; font-size: .8125rem; color: var(--muted); }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.breadcrumbs li + li::before { content: '/'; margin-right: 8px; color: var(--muted); }
+.breadcrumbs a { text-decoration: none; }
+.hero { display: grid; grid-template-columns: 1.08fr 1fr; gap: 52px; align-items: center; padding-bottom: 42px; }
+.hero-copy { min-width: 0; }
+h1 { font-size: clamp(2rem, 3.5vw, 3.125rem); line-height: 1.12; letter-spacing: -.035em; font-weight: 750; margin: 0 0 18px; text-wrap: balance; }
+.issuer { color: var(--accent); font-weight: 600; margin: 0 0 18px; font-size: .9375rem; }
+.lead { color: var(--muted); font-size: 1rem; margin: 0; max-width: 60ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 18px; border: 1px solid var(--border); border-radius: 8px; font-size: .875rem; font-weight: 650; text-decoration: none; transition: background-color .18s ease, border-color .18s ease; }
+.button-primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.button-primary:hover { color: var(--bg); background: #fff; border-color: #fff; }
+.button-secondary:hover { border-color: var(--accent); }
+.document { margin: 0; min-width: 0; }
+.document-link { display: flex; align-items: center; justify-content: center; padding: 20px; min-height: 292px; border-radius: 12px; background: #f1f5f9; box-shadow: 0 16px 38px rgb(0 0 0 / 22%); }
+.document-link img { display: block; width: 100%; height: 300px; object-fit: contain; }
+.document-link:hover { background: #fff; }
+figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-top: 14px; font-size: .75rem; color: var(--muted); }
+figcaption span:last-child { color: var(--accent); }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 34px; margin: 0; padding: 30px 0; border-block: 1px solid var(--border); }
+.facts dt { color: var(--muted); font-size: .75rem; margin-bottom: 6px; }
+.facts dd { margin: 0; font-size: .9375rem; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.details { padding-block: 42px 48px; display: grid; grid-template-columns: .85fr 1.4fr; gap: 64px; }
+h2 { margin: 0 0 16px; font-size: 1.25rem; line-height: 1.35; letter-spacing: -.025em; }
+h3 { margin: 0 0 6px; font-size: 1rem; line-height: 1.45; }
+.details p { color: var(--muted); margin: 0 0 16px; font-size: .9375rem; max-width: 70ch; }
+.topic-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; list-style: none; margin: 0; padding: 0; }
+.topic-list li { display: flex; align-items: baseline; gap: 10px; font-size: .875rem; }
+.topic-list li::before { content: ''; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; flex: 0 0 auto; transform: translateY(-2px); }
+.milestones { display: grid; gap: 20px; }
+.milestones article + article { border-top: 1px solid var(--border); padding-top: 20px; }
+.milestones time { font-size: .8125rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.milestones p { margin-bottom: 0; }
+.document-note { color: var(--muted); font-size: .8125rem; padding: 18px 22px; background: var(--surface); border-radius: 8px; margin: 0 0 38px; }
+.document-note a { color: var(--accent); }
+.related { border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-block: 24px; }
+.related a { display: flex; flex-direction: column; align-items: flex-start; text-decoration: none; gap: 6px; padding: 10px 0; }
+.related a:last-child { align-items: flex-end; text-align: right; }
+.related small { color: var(--muted); font-size: .75rem; }
+.related span { font-weight: 600; font-size: .875rem; }
+footer { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--border); padding: 24px 0 32px; font-size: .75rem; color: var(--muted); }
+footer a { color: var(--accent); }
+@media (max-width: 900px) {
+  .hero { gap: 30px; }
+  .document-link { padding: 14px; }
+  .document-link img { height: 250px; }
+  .facts { gap: 24px; }
+  .details { gap: 32px; grid-template-columns: 1fr 1.25fr; }
+  .topic-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .shell { width: calc(100% - 40px); }
+  .topbar { min-height: 76px; gap: 12px; }
+  .identity { font-size: .875rem; }
+  .back-link { font-size: .75rem; gap: 5px; }
+  .breadcrumbs { margin-block: 22px 28px; }
+  .hero { grid-template-columns: 1fr; gap: 30px; padding-bottom: 32px; }
+  .actions { gap: 10px; margin-top: 24px; }
+  .button { padding: 12px 14px; }
+  .document-link img { height: 260px; }
+  .facts { grid-template-columns: 1fr 1fr; padding-block: 26px; gap: 24px 16px; }
+  .details { grid-template-columns: 1fr; gap: 22px; padding-block: 32px; }
+  .related { gap: 20px; }
+  footer { flex-direction: column; gap: 8px; }
+}
+@media (max-width: 360px) {
+  .actions { flex-direction: column; }
+  .facts { grid-template-columns: 1fr; }
+  .topbar { align-items: flex-start; flex-direction: column; gap: 0; padding-top: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  :root { color-scheme: light; --bg: #fff; --text: #111827; --muted: #374151; --border: #cbd5e1; }
+  body[data-theme] { --accent: #1e3a8a; }
+  .shell { width: 100%; }
+  .topbar, .breadcrumbs, .actions, .related, footer, .skip-link { display: none; }
+  .hero { padding-top: 20px; }
+  .document-link { box-shadow: none; border: 1px solid var(--border); }
+  .document-note { background: transparent; border: 1px solid var(--border); }
+  .details { break-inside: avoid; }
+}
+
+.button { transition: background-color .18s ease, border-color .18s ease, scale .15s ease; }
+.button:active { scale: 0.96; }
+
+  </style>
+  <link rel="stylesheet" href="../assets/documents.css">
+</head>
+<body data-theme="sicurezza">
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <header class="topbar shell">
+    <a class="identity" href="../index.html">Antonio Tagarelli</a>
+    <a class="back-link" href="../index.html#certifications"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5-7 7 7 7M5 12h14"/></svg> Tutti gli attestati</a>
+  </header>
+  <main id="contenuto" class="shell">
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione">
+      <ol><li><a href="../index.html">Portfolio</a></li><li><a href="../index.html#certifications">Attestati</a></li><li aria-current="page">Sicurezza sul lavoro</li></ol>
+    </nav>
+    <section class="hero" aria-labelledby="titolo">
+      <div class="hero-copy">
+        <h1 id="titolo">Sicurezza sul lavoro</h1>
+        <p class="issuer">IISS Marconi-Hack · C.S.S.L.</p>
+        <p class="lead">Formazione in materia di salute e sicurezza sui luoghi di lavoro, con attestato del 2022 e corso integrativo per la classe di rischio alto nel 2024.</p>
+        <div class="actions">
+          <a class="button button-primary" href="pdf_viewer.html?file=attestati%2FCertificazione%20sicurezza%20studenti%20laviratori.pdf"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg> Visualizza attestato</a>
+        </div>
+      </div>
+      <figure class="document">
+        <a class="document-link" href="pdf_viewer.html?file=attestati%2FCertificazione%20sicurezza%20studenti%20laviratori.pdf" aria-label="Visualizza il PDF: Sicurezza sul lavoro">
+          <img src="attestati/anteprime/sicurezza_studenti_lavoratori.webp" width="1400" height="990" alt="Anteprima · pagina 2 di 2 dell’attestato Sicurezza sul lavoro" decoding="async" fetchpriority="high">
+        </a>
+        <figcaption><span>Anteprima · pagina 2 di 2</span><span>Documento originale · PDF · 2 pagine</span></figcaption>
+      </figure>
+    </section>
+    <dl class="facts" aria-label="Informazioni sull’attestato">
+      <div><dt>Intestatario</dt><dd>Antonio Tagarelli</dd></div>
+<div><dt>Organizzatore</dt><dd>IISS Marconi-Hack, Bari</dd></div>
+<div><dt>Date di rilascio</dt><dd>17 marzo 2022 · 19 marzo 2024</dd></div>
+<div><dt>Percorso documentato</dt><dd>Rischio medio + integrazione rischio alto</dd></div>
+<div><dt>Integrazione 2024</dt><dd>4 ore · 1 marzo 2024</dd></div>
+<div><dt>Frequenza riportata</dt><dd>Superiore al 90%</dd></div>
+    </dl>
+    <div class="details">
+      <section aria-labelledby="percorso"><h2 id="percorso">Il percorso</h2><p>Il PDF raccoglie due attestati di frequenza C.S.S.L. – Certificazione Sicurezza Studenti Lavoratori. La formazione del 2022 e l’integrazione del 2024 sono presentate separatamente per rendere leggibile il percorso.</p></section>
+      <section aria-labelledby="approfondimento"><h2 id="approfondimento">Le due tappe formative</h2><div class="milestones"><article><h3>Formazione sulla sicurezza · Rischio medio</h3><time datetime="2022-03-17">Attestato del 17 marzo 2022</time><p>Corso di salute e sicurezza sui luoghi di lavoro svolto nei giorni 8, 9 e 15 marzo. Il documento indica la classe di rischio medio e una frequenza superiore al 90%.</p></article><article><h3>Corso integrativo · Rischio alto</h3><time datetime="2024-03-19">Attestato del 19 marzo 2024</time><p>Integrazione di quattro ore svolta il 1° marzo 2024, riferita alla classe di rischio alto, con frequenza superiore al 90%.</p></article></div></section>
+    </div>
+    <p class="document-note">Informazioni tratte dall’attestato allegato. Per consultare il documento completo, usa <a href="pdf_viewer.html?file=attestati%2FCertificazione%20sicurezza%20studenti%20laviratori.pdf">il visualizzatore PDF</a>.</p>
+    <nav class="related" aria-label="Altri attestati">
+      <a href="attestato_Digitale_Facciamo_Luce.html" rel="prev"><small>Attestato precedente</small><span>Facciamo Luce</span></a>
+      <a href="attestato_Aeronautica_Militare_2_RTC.html" rel="next"><small>Attestato successivo</small><span>Aeronautica Militare</span></a>
+    </nav>
+  </main>
+  <footer class="shell"><span>Antonio Tagarelli · Formazione e attestati</span><a href="../index.html#certifications">Torna al portfolio</a></footer>
+</body>
+</html>
